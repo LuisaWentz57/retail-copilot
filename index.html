@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retail Copilot · Expoagas 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =========================================================
+     1. HEADER
+========================================================= -->
+<header class="app-header">
+  <div class="header-left">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+          <path d="M3 17L9 11L13 15L21 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15 6H21V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>Retail Copilot</h1>
+        <p>Inteligência para decisões mais rápidas no varejo</p>
+      </div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="event-tag">Expoagas 2026 · AppJam</span>
+    <span class="update-tag">Última atualização: <strong>Hoje, 08:42</strong></span>
+    <div class="user-avatar" title="Carlos Mendes · Gestor de Categoria">CM</div>
+  </div>
+</header>
+
+<main class="app-main">
+
+  <!-- =========================================================
+       2. HERO / RESUMO EXECUTIVO
+  ========================================================= -->
+  <section class="hero reveal">
+    <div class="hero-heading">
+      <h2>Bom dia, Carlos 👋</h2>
+      <p>Aqui está o diagnóstico da sua operação.</p>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid">
+      <!-- KPI cards injected by script.js (id="kpiGrid") -->
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. O QUE MERECE SUA ATENÇÃO
+  ========================================================= -->
+  <section class="attention reveal">
+    <div class="section-heading">
+      <h2>O que merece sua atenção?</h2>
+      <p>O Copilot analisou seus indicadores e encontrou <strong>4 situações relevantes</strong>.</p>
+    </div>
+
+    <div class="alert-grid" id="alertGrid">
+      <!-- Alert cards injected by script.js (id="alertGrid") -->
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. TOP PRODUTOS
+  ========================================================= -->
+  <section class="products reveal">
+    <div class="section-heading row">
+      <div>
+        <h2>Performance dos produtos</h2>
+        <p>Ordene e filtre para encontrar onde agir primeiro.</p>
+      </div>
+    </div>
+
+    <div class="table-toolbar">
+      <div class="filter-pills" id="filterPills">
+        <button class="pill active" data-filter="todos">Todos</button>
+        <button class="pill" data-filter="alto-giro">Alto giro</button>
+        <button class="pill" data-filter="baixo-giro">Baixo giro</button>
+        <button class="pill" data-filter="maior-venda">Maior venda</button>
+        <button class="pill" data-filter="maior-volume">Maior volume</button>
+        <button class="pill" data-filter="ruptura">Risco de ruptura</button>
+      </div>
+      <div class="table-count" id="tableCount"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="product-table">
+        <thead>
+          <tr>
+            <th data-sort="produto">Produto</th>
+            <th data-sort="categoria">Categoria</th>
+            <th data-sort="vendas" class="num sortable">Vendas <span class="sort-caret"></span></th>
+            <th data-sort="volume" class="num sortable">Volume <span class="sort-caret"></span></th>
+            <th data-sort="giro" class="num sortable">Giro <span class="sort-caret"></span></th>
+            <th data-sort="estoque" class="num sortable">Estoque <span class="sort-caret"></span></th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="productTableBody">
+          <!-- Rows injected by script.js -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5 + 6. GRÁFICOS — GIRO POR CATEGORIA / VENDAS x VOLUME
+  ========================================================= -->
+  <section class="charts reveal">
+
+    <div class="chart-card">
+      <div class="section-heading">
+        <h2>Giro por categoria</h2>
+        <p>Quanto maior a barra, mais rápido o estoque se renova.</p>
+      </div>
+      <div class="turnover-chart" id="turnoverChart">
+        <!-- Bars injected by script.js -->
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="section-heading row">
+        <div>
+          <h2>Vendas × Volume</h2>
+          <p>Últimos 7 dias.</p>
+        </div>
+        <div class="chart-toggle" id="chartToggle">
+          <button class="toggle-btn active" data-metric="vendas">Vendas (R$)</button>
+          <button class="toggle-btn" data-metric="volume">Volume (un.)</button>
+        </div>
+      </div>
+      <div class="trend-chart-wrap">
+        <svg id="trendChart" viewBox="0 0 560 220" preserveAspectRatio="none"></svg>
+        <div class="trend-labels" id="trendLabels"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- =========================================================
+       7. COPILOT — PLANO DE AÇÃO
+  ========================================================= -->
+  <section class="copilot reveal" id="copilotSection">
+    <div class="copilot-badge">🤖 RETAIL COPILOT</div>
+    <h2>Transforme seus indicadores em ações.</h2>
+    <p class="copilot-lead">"Analisei seus dados. Aqui estão as ações que podem gerar maior impacto hoje."</p>
+
+    <button class="btn-generate" id="generatePlanBtn">
+      <span class="spark">✨</span> Gerar plano de ação
+    </button>
+
+    <div class="copilot-processing" id="copilotProcessing" hidden>
+      <div class="processing-dots"><span></span><span></span><span></span></div>
+      <p id="processingLabel">Cruzando giro, vendas e estoque…</p>
+    </div>
+
+    <div class="action-plan" id="actionPlan" hidden>
+      <div class="action-plan-title">PLANO DE AÇÃO</div>
+      <ol class="action-list" id="actionList">
+        <!-- Action items injected by script.js -->
+      </ol>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. PERGUNTE AO COPILOT
+  ========================================================= -->
+  <section class="ask reveal">
+    <div class="section-heading">
+      <h2>Pergunte ao Copilot</h2>
+      <p>Respostas geradas a partir da leitura dos seus indicadores em tempo real.</p>
+    </div>
+
+    <div class="ask-panel">
+      <div class="quick-questions" id="quickQuestions">
+        <button class="qq" data-q="priorizar">Qual produto devo priorizar?</button>
+        <button class="qq" data-q="perdendo">Onde estou perdendo dinheiro?</button>
+        <button class="qq" data-q="categoria">Qual categoria tem maior oportunidade?</button>
+        <button class="qq" data-q="baixo-giro">Quais produtos estão com baixo giro?</button>
+        <button class="qq" data-q="ruptura">Onde existe risco de ruptura?</button>
+      </div>
+
+      <div class="chat-window" id="chatWindow">
+        <div class="chat-empty" id="chatEmpty">
+          Escolha uma pergunta acima ou digite a sua para começar.
+        </div>
+      </div>
+
+      <form class="chat-input-row" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Ex.: Qual produto devo priorizar hoje?" autocomplete="off">
+        <button type="submit" class="chat-send">Enviar</button>
+      </form>
+      <p class="demo-disclaimer">Protótipo de demonstração · respostas geradas a partir de dados simulados, sem uso de API de IA externa.</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       9. INSIGHT DO DIA
+  ========================================================= -->
+  <section class="insight reveal">
+    <div class="insight-card">
+      <span class="insight-tag">IA + Analytics</span>
+      <h2>Insight do dia</h2>
+      <p>"Seu volume de vendas cresceu 5,7%, mas o crescimento está concentrado em apenas 3 categorias. A principal oportunidade está em aumentar o giro dos produtos de Higiene e reduzir o estoque dos itens de baixo giro em Snacks."</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- =========================================================
+     10. FOOTER
+========================================================= -->
+<footer class="app-footer">
+  <div class="footer-brand">Retail Copilot · Expoagas 2026</div>
+  <div class="footer-event">AppJam</div>
+  <div class="footer-team">
+    <span class="footer-team-label">Projeto desenvolvido por:</span>
+    <div class="footer-author">Luisa Machado Wentz &lt;luisa.wentz.estudo@gmail.com&gt;</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
